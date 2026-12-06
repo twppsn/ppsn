@@ -478,7 +478,10 @@ namespace TecWare.PPSn.Server.Wpf
 
 		private async Task BindMasterDataSetDefinitionAsync()
 		{
-			masterDataSetDefinition = application.GetDataSetDefinition("masterdata");
+			masterDataSetDefinition = application.GetDataSetDefinition("masterdata", false);
+			if (masterDataSetDefinition is null)
+				return;
+
 			if (!masterDataSetDefinition.IsInitialized) // initialize dataset functionality
 				await masterDataSetDefinition.InitializeAsync();
 		} // proc BindMasterDataSetDefinitionAsync
