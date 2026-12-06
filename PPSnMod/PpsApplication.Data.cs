@@ -1444,7 +1444,7 @@ namespace TecWare.PPSn.Server
 
 		#endregion
 
-		private PpsSqlExDataSource mainDataSource;
+		private PpsSqlDataSource mainDataSource;
 		private long viewsVersion;
 		private readonly Dictionary<string, PpsFieldDescription> fieldDescription = new Dictionary<string, PpsFieldDescription>(StringComparer.OrdinalIgnoreCase);
 		private readonly Dictionary<string, PpsViewDescription> viewAliases = new Dictionary<string, PpsViewDescription>(StringComparer.OrdinalIgnoreCase);
@@ -1461,12 +1461,12 @@ namespace TecWare.PPSn.Server
 				throw new DEConfigurationException(config.ConfigNew, "@mainDataSource is empty.");
 
 			var newMainDataSource = this.UnsafeFind(mainDataSourceName);
-			if (newMainDataSource == null)
+			if (newMainDataSource is null)
 				throw new DEConfigurationException(config.ConfigNew, String.Format("@mainDataSource '{0}' not found.", mainDataSourceName));
-			if (!(newMainDataSource is PpsSqlExDataSource))
+			if (!(newMainDataSource is PpsSqlDataSource))
 				throw new DEConfigurationException(config.ConfigNew, String.Format("@mainDataSource '{0}' is a unsupported data source.", mainDataSourceName));
 
-			config.EndReadAction(() => mainDataSource = (PpsSqlExDataSource)newMainDataSource);
+			config.EndReadAction(() => mainDataSource = (PpsSqlDataSource)newMainDataSource);
 		} // proc BeginReadConfigurationData
 
 		private void BeginEndConfigurationData(IDEConfigLoading config)
