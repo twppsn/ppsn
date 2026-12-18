@@ -384,10 +384,11 @@ namespace TecWare.PPSn.Server
 
 			/// <summary>Access a database and connection this transaction with the scope-transaction.</summary>
 			/// <param name="name">Name of the database</param>
+			/// <param name="throwException"></param>
 			/// <returns></returns>
 			[LuaMember]
-			public PpsDataTransaction GetDatabase(string name = null)
-				=> GetDatabaseAsync(name).AwaitTask();
+			public PpsDataTransaction GetDatabase(string name = null, bool throwException = true)
+				=> GetDatabaseAsync(name, throwException).AwaitTask();
 
 			#endregion
 
