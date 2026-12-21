@@ -317,7 +317,8 @@ namespace TecWare.PPSn.Server
 			/// <returns></returns>
 			public async Task<PpsDataTransaction> GetDatabaseAsync(IDECommonScope scope, PpsDataSource dataSource, bool throwException)
 			{
-				if (IsNull(scope, throwException, nameof(scope)))
+				if (IsNull(scope, throwException, nameof(scope))
+					|| IsNull(dataSource, throwException, nameof(dataSource)))
 					return null;
 
 				// cached transaction
