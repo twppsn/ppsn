@@ -740,6 +740,13 @@ namespace TecWare.PPSn.Data
 		public static PpsDataFilterExpression Compare(string operand, PpsDataFilterCompareOperator op, object value)
 			=> new PpsDataFilterCompareExpression(operand, op, GetValueExpresion(value));
 
+		/// <summary></summary>
+		/// <param name="operand"></param>
+		/// <param name="value"></param>
+		/// <returns></returns>
+		public static PpsDataFilterExpression CompareIn(string operand, object value)
+			=> new PpsDataFilterCompareExpression(operand, PpsDataFilterCompareOperator.Contains, GetValueExpresion(value));
+
 		/// <summary>Create a in expression</summary>
 		/// <param name="operand"></param>
 		/// <param name="values"></param>
@@ -799,7 +806,7 @@ namespace TecWare.PPSn.Data
 					return CompareIn(expr.Key, t.ArrayList.ToArray());
 				return False; // 0 element können nicht enthalten sein, nil für nicht verwenden
 			}
-			else if (expr.Value is string[] || expr.Value is int[] || expr.Value is long[] || expr.Value is object[])
+			else if (expr.Value is string[] || expr.Value is int[] || expr.Value is long[] || expr.Value is object[] oa)
 				return CompareIn(expr.Key, expr.Value);
 			else // create compare filter
 				return Compare(expr.Key, PpsDataFilterCompareOperator.Equal, expr.Value);
@@ -2642,7 +2649,6 @@ namespace TecWare.PPSn.Data
 			}
 
 			sb.Append(')');
-
 		} // func ToString
 
 		/// <summary></summary>

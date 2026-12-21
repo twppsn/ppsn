@@ -18,6 +18,8 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Neo.IronLua;
+using TecWare.DE.Stuff;
 using TecWare.PPSn.Data;
 
 namespace TecWare.PPSn
@@ -275,6 +277,21 @@ namespace TecWare.PPSn
 		public void TestSqlVisitor02()
 		{
 			TestSqlFilter("STR = '233'", PpsDataFilterExpression.Compare("STR", PpsDataFilterCompareOperator.Equal, 233));
+		}
+
+		[TestMethod]
+		public void TestTableFilter01()
+		{
+			var f = PpsDataFilterExpression.FromTable(
+				new LuaTable
+				{
+					["TEILTNR"] = "0023",
+					["TEILNORM"] =  Procs.GetStrings("a,b,c", true),
+					["TEILVALUE"] = new int[] { 1, 2, 3 }
+				}
+			);
+
+			Assert.AreEqual("and(TEILTNR:=0023 TEILNORM:(a b c) TEILVALUE:(1 2 3))", f.ToString());
 		}
 	}
 }
