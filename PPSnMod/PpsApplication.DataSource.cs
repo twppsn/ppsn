@@ -365,7 +365,7 @@ namespace TecWare.PPSn.Server
 			public Task<PpsDataTransaction> GetDatabaseAsync(string name = null, bool throwException = true)
 			{
 				// find existing source
-				var dataSource = name == null ? application.MainDataSource : application.GetDataSource(name, true);
+				var dataSource = name == null ? application.MainDataSource : application.GetDataSource(name, throwException);
 				return GetDatabaseAsync(dataSource, throwException);
 			} // func GetDatabaseAsync
 
